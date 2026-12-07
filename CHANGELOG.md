@@ -2,7 +2,7 @@
 
 ## 0.2.2
 
-- The package ships 2 Try it templates, `holiday-promo`, `ad-spend`, each in English with its Chinese in `comchatx.prompts`.
+- The package ships 2 Try it templates, `holiday-promo`, `sales-by-asin`, each in English with its Chinese in `comchatx.prompts`.
 
 ## 0.2.1
 

@@ -1,5 +1,5 @@
 ---
-description: "Let's start something new: plan the holiday promotion for [product] on Amazon US"
+description: "Plan the holiday promotion for [product] on Amazon"
 argument-hint: "<product>"
 ---
-Let's start something new: plan the holiday promotion for [product] on Amazon US $@
+Plan the holiday promotion for [product] on Amazon $@
