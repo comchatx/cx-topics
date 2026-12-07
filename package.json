@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-topics",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Titles each piece of work, and reads quotes in context.",
   "license": "MIT",
   "author": "ComChatX",
@@ -16,10 +16,14 @@
   "pi": {
     "extensions": [
       "./dist/extensions"
+    ],
+    "prompts": [
+      "./prompts"
     ]
   },
   "files": [
     "dist",
+    "prompts",
     "README.zh-CN.md"
   ],
   "scripts": {
@@ -51,7 +55,15 @@
     "order": 100,
     "builds": [
       "jev"
-    ]
+    ],
+    "prompts": {
+      "holiday-promo": {
+        "zh": "为【商品】规划亚马逊的节日促销"
+      },
+      "sales-by-asin": {
+        "zh": "逐个 ASIN，对比我店铺这个月和上个月的销量"
+      }
+    }
   },
   "dependencies": {
     "@comchatx/typesafe": "^0.1.3"

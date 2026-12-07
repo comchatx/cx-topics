@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- The package ships 2 Try it templates, `holiday-promo`, `sales-by-asin`, each in English with its Chinese in `comchatx.prompts`.
+
 ## 0.2.1
 
 - An install, the first or after a remove, again clears every title the package wrote and titles each conversation from its first message, as before 0.2.0. The package reads `.pi/cx-installs.json` again, and the built module exports `INSTALLS_FILE` and `installKey` again. 0.2.0's other changes stay.
