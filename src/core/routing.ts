@@ -8,7 +8,7 @@ export const ROUTING_LIMITS = Object.freeze({
   // says where it began. The topic's length still counts every one. The bounds are code points, so the largest request is of characters
   // JSON writes in six bytes, 109,260 bytes.
   sellerMessages: 31,
-  confident: 0.8, unlikely: 0.2,
+  confident: 0.8,
   // A title is rewritten only when Jev answers at most this that it still names the topic's work: a rewrite is a paid call and renames a
   // row the seller reads, so it takes the answer a settled topic takes to call a message a lasting change.
   staleTitle: 0.2,
@@ -63,14 +63,13 @@ function questionsFor(state: RoutingState): Questions {
   });
 }
 /**
- * How sure Jev must be that a message continues the current topic, or how unsure that it is a lasting change, by the seller's messages
- * under it: the longer the topic, the less a message may move and still continue it.
+ * How sure Jev must be that a message continues the current topic, by the seller's messages under it: an even answer at two, the
+ * confident line from eight, and between them in step.
  */
-export function continuationBars(length: number): { readonly continuing: number; readonly change: number } {
-  const { shortTopic, longTopic, shortTopicBar, confident, unlikely } = ROUTING_LIMITS;
+export function continuationBars(length: number): { readonly continuing: number } {
+  const { shortTopic, longTopic, shortTopicBar, confident } = ROUTING_LIMITS;
   const along = Math.min(1, Math.max(0, (length - shortTopic) / (longTopic - shortTopic)));
-  const between = (short: number, long: number) => short * (1 - along) + long * along;
-  return { continuing: between(shortTopicBar, confident), change: between(1 - shortTopicBar, unlikely) };
+  return { continuing: shortTopicBar * (1 - along) + confident * along };
 }
 
 /** Jev asked once about the latest message against the topic in progress, each message cut to its bound; a failure is said, not decided. */
@@ -85,8 +84,7 @@ export async function routeTopic(input: RoutingInput, dependencies: { readonly a
   const answers = answer.answers;
   const continuing = answers.continueCurrent!;
   const bars = continuationBars(input.currentLength ?? input.current.messages.length);
-  // A low "lasting change" continues a message only where Jev does not also call it unlikely to continue: Jev reads a one-line question of
-  // another kind as a brief tangent, and the tangent then joined, and renamed, the row it left (the office's ruling, 2026-10-20).
-  const decision: RoutingDecision = continuing >= bars.continuing || (answers.significantChange! <= bars.change && continuing >= ROUTING_LIMITS.unlikely) ? "continue-current" : "create-new";
+  // One bar: a message continues the topic only where Jev is as sure as the topic's length asks; nothing below it continues.
+  const decision: RoutingDecision = continuing >= bars.continuing ? "continue-current" : "create-new";
   return Object.freeze({ status: "available", decision, titleFlag: answers.titleAdequate === undefined ? null : answers.titleAdequate <= ROUTING_LIMITS.staleTitle });
 }
