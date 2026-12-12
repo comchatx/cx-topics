@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- A message continues a topic only where Jev is as sure as the topic's length asks, 0.5 at two seller messages to 0.8 from eight: a low answer for a lasting change no longer continues a message Jev finds under that bar, so separate jobs asked one after another each get their own title.
+
 ## 0.2.2
 
 - The package ships 2 Try it templates, `holiday-promo`, `sales-by-asin`, each in English with its Chinese in `comchatx.prompts`.

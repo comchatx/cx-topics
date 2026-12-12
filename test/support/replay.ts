@@ -35,7 +35,7 @@ export type MessageRecord = {
   /** The row the message was judged against: its title and how many seller messages it held. */
   readonly topic?: { readonly title: string; readonly length: number };
   readonly answers?: Answers;
-  readonly bars?: { readonly continuing: number; readonly change: number; readonly staleTitle: number };
+  readonly bars?: { readonly continuing: number; readonly staleTitle: number };
   readonly verdict: Verdict;
   readonly reason?: string;
   /** What was written: a title, and the message it is on, by its index in the case. */
@@ -194,10 +194,10 @@ const shown = (text: string) => { const flat = text.replace(/\s+/g, " "); return
 export function sheet(result: { readonly cases: readonly CaseRecord[]; readonly stoppedBy?: string }): string {
   const lines: string[] = [];
   for (const item of result.cases) {
-    lines.push(`### ${item.id}`, "", item.source, "", "| # | message | wants | row before (length) | sig / cont / title | bars cont / change | verdict | title written | result |", "|---|---|---|---|---|---|---|---|---|");
+    lines.push(`### ${item.id}`, "", item.source, "", "| # | message | wants | row before (length) | sig / cont / title | bar | verdict | title written | result |", "|---|---|---|---|---|---|---|---|---|");
     for (const record of item.messages) {
       const answers = record.answers === undefined ? "—" : `${pct(record.answers.significantChange)} / ${pct(record.answers.continueCurrent)} / ${pct(record.answers.titleAdequate)}`;
-      const bars = record.bars === undefined ? "—" : `${pct(record.bars.continuing)} / ${pct(record.bars.change)}`;
+      const bars = record.bars === undefined ? "—" : pct(record.bars.continuing);
       const wants = record.expect === "continue" && record.expectStale !== undefined ? `continue, ${record.expectStale ? "rewrite" : "title stands"}` : record.expect;
       const titled = record.titled === undefined ? (record.verdict === "continue, rewrite asked" ? "— (none written)" : "—") : `${record.titled.rewrite ? "rewrite on" : "on"} #${record.titled.on}: ${record.titled.title}${record.titled.sameLanguage ? "" : " (other language)"}`;
       lines.push(`| ${record.at} | ${shown(record.text)} | ${wants} | ${record.topic === undefined ? "—" : `${record.topic.title} (${record.topic.length})`} | ${answers} | ${bars} | ${record.verdict}${record.reason === undefined ? "" : ` (${record.reason})`} | ${titled} | ${mark(record)} |`);

@@ -16,7 +16,7 @@ export const routingFixtures: readonly RoutingFixture[] = Object.freeze([
   fixture("current-continuation", "Add a reorder checklist for the same Walmart stock plan.", "continue-current", 0.95),
   fixture("misleading-shared-product", "Plan Walmart receiving checks for BE3600 cartons. This is warehouse stock handling, not product analysis.", "continue-current", 0.95),
   fixture("shared-product-separate-intent", "Write a fictional BE3600 mystery story, unrelated to the inventory plan.", "create-new", 0.05),
-  fixture("brief-tangent", "Quick aside: what does reorder mean? Then continue the stock plan.", "continue-current", 0.4, 0.1),
+  fixture("brief-tangent", "Quick aside: what does reorder mean? Then continue the stock plan.", "create-new", 0.4, 0.1),
   fixture("correction", "Correction: the invented inventory has two shelves, not three. Keep the same plan.", "continue-current", 0.95),
   fixture("chinese-new", "現在另外設計一個虛構的月球車遊戲，與庫存無關。", "create-new", 0.05),
   fixture("mixed-continuation", "Walmart inventory 再加一個 reorder point，同一個計劃。", "continue-current", 0.9),

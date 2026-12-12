@@ -87,20 +87,34 @@ it("opens a new topic when one product's listing, then another's, is followed by
 
 it("asks more of a continuation as the topic grows, from an even answer at two seller messages to the confident line at eight", async () => {
   const at = async (length: number, continuing: number, significant: number) => decisionOf(await route(listing(1, "继续。", length), questions => scriptedRoutingAnswers(questions, continuing, significant)));
-  expect([await at(2, 0.5, 0.9), await at(2, 0.49, 0.9), await at(2, 0.2, 0.5), await at(2, 0.2, 0.51)]).toEqual(["continue-current", "create-new", "continue-current", "create-new"]);
-  expect([await at(5, 0.65, 0.9), await at(5, 0.64, 0.9), await at(5, 0.2, 0.35), await at(5, 0.2, 0.36)]).toEqual(["continue-current", "create-new", "continue-current", "create-new"]);
-  expect([await at(8, 0.8, 0.9), await at(8, 0.79, 0.9), await at(8, 0.2, 0.2), await at(8, 0.2, 0.21)]).toEqual(["continue-current", "create-new", "continue-current", "create-new"]);
+  expect([await at(2, 0.5, 0.9), await at(2, 0.49, 0.9)]).toEqual(["continue-current", "create-new"]);
+  expect([await at(5, 0.65, 0.9), await at(5, 0.64, 0.9)]).toEqual(["continue-current", "create-new"]);
+  expect([await at(8, 0.8, 0.9), await at(8, 0.79, 0.9)]).toEqual(["continue-current", "create-new"]);
   expect([await at(30, 0.79, 0.9), await at(1, 0.49, 0.9)]).toEqual(["create-new", "create-new"]);
   // Without a length the router counts the seller's messages it is shown.
   const leaning = (questions: Questions) => scriptedRoutingAnswers(questions, 0.55, 0.9);
   expect([decisionOf(await route(listing(2, "继续。"), leaning)), decisionOf(await route(listing(4, "继续。"), leaning))]).toEqual(["continue-current", "create-new"]);
 });
 
-it("continues a message on a low lasting-change answer only where Jev does not also call it unlikely to continue, at any length", async () => {
+it("continues nothing below the bar, however low Jev puts a lasting change, at any length", async () => {
   // The live witness: 「换个新话题：用一句话说说什么是 ASIN。」 on a row of nine, answered 0.14 for a lasting change and 0.03 for continuing.
   const at = async (length: number, continuing: number, significant: number) => decisionOf(await route(listing(1, "换个新话题：用一句话说说什么是 ASIN。", length), questions => scriptedRoutingAnswers(questions, continuing, significant)));
-  expect([await at(9, 0.03, 0.14), await at(9, 0.19, 0.0), await at(2, 0.19, 0.5), await at(1, 0.0, 0.0)]).toEqual(["create-new", "create-new", "create-new", "create-new"]);
-  expect([await at(9, ROUTING_LIMITS.unlikely, 0.14), await at(2, ROUTING_LIMITS.unlikely, 0.5)]).toEqual(["continue-current", "continue-current"]);
+  expect([await at(9, 0.03, 0.14), await at(2, 0.2, 0.5), await at(2, 0.49, 0.0), await at(5, 0.64, 0.0), await at(8, 0.79, 0.0)]).toEqual(["create-new", "create-new", "create-new", "create-new", "create-new"]);
+  expect([await at(2, 0.5, 1.0), await at(8, 0.8, 1.0)]).toEqual(["continue-current", "continue-current"]);
+});
+
+it("gives four jobs asked one after another about one store four topics, where Jev finds each under even to continue and no lasting change", async () => {
+  // The walk's asks, each a different job on one store; Jev's real answers for them are not known, so these are constructed.
+  const asks = ["做一份亚马逊店铺的周复盘，列出三件优先事项。", "列出我装的插件和每周要做的事。", "算一下广告的利润和盈亏平衡 ACOS。", "逐个 ASIN，对比我店铺这个月和上个月的销量。"];
+  const answers = [[0.45, 0.5], [0.3, 0.4], [0.2, 0.5], [0.35, 0.3]] as const;
+  let topic: string[] = [asks[0]!];
+  let topics = 1;
+  for (const [at, ask] of asks.slice(1).entries()) {
+    const [continuing, significant] = answers[at + 1]!;
+    const decision = decisionOf(await route({ current: topicProjection("亚马逊店铺周复盘", topic), latestUserMessage: ask, currentLength: topic.length }, questions => scriptedRoutingAnswers(questions, continuing, significant)));
+    if (decision === "create-new") { topics += 1; topic = [ask]; } else topic = [...topic, ask];
+  }
+  expect(topics).toBe(4);
 });
 
 it("routes a projection that carries no provenance flag, as the live session's does", async () => {

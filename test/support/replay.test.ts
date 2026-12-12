@@ -47,7 +47,7 @@ it("replays a case through the package's judging on pi's registry, keeping each 
     ["continue", false, undefined, undefined],
     ["continue", undefined, undefined, undefined],
   ]);
-  expect(record!.messages[1]).toMatchObject({ topic: { title: "Plan the inv", length: 1 }, answers: { significantChange: 0.1, continueCurrent: 0.9, titleAdequate: 0.6 }, bars: { continuing: 0.5, change: 0.5, staleTitle: 0.2 }, stopped: false });
+  expect(record!.messages[1]).toMatchObject({ topic: { title: "Plan the inv", length: 1 }, answers: { significantChange: 0.1, continueCurrent: 0.9, titleAdequate: 0.6 }, bars: { continuing: 0.5, staleTitle: 0.2 }, stopped: false });
   expect(record!.messages[4]!.topic).toEqual({ title: "New topic: t", length: 2 });
   expect(record!.failures).toBe(1);
   expect(record!.otherLanguage).toBe(0);
@@ -59,7 +59,7 @@ it("replays a case through the package's judging on pi's registry, keeping each 
   expect(record!.usd).toBeCloseTo(record!.messages.flatMap(m => m.calls).reduce((sum, call) => sum + call.usd, 0));
   // Jev is shown the seller's words alone: cx's reply after each message reaches no request.
   expect(JSON.stringify(listener.seen)).not.toContain("cx's reply");
-  expect(sheet({ cases })).toMatch(/\| 3 \| And for Canada\? \| new \| New topic: t \(1\) \| 0\.10 \/ 0\.90 \/ 0\.60 \| 0\.50 \/ 0\.50 \| continue \| — \| FAIL \|[\s\S]*All cases: 1 failures; 0 titles in another language/);
+  expect(sheet({ cases })).toMatch(/\| 3 \| And for Canada\? \| new \| New topic: t \(1\) \| 0\.10 \/ 0\.90 \/ 0\.60 \| 0\.50 \| continue \| — \| FAIL \|[\s\S]*All cases: 1 failures; 0 titles in another language/);
 });
 
 /** The model each title request the stand-in was sent names. */
