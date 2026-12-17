@@ -33,7 +33,9 @@ it("says on the Plugins page that it builds on Jev, the card the page draws amon
 });
 
 it("ships the built extension and its README in English and in Chinese", () => {
-  const packed = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: ROOT, encoding: "utf8" })) as { files: { path: string }[] }[];
+  // npm answers a list of packages or, in newer versions, an object of them.
+  const answer = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: ROOT, encoding: "utf8" })) as { files: { path: string }[] }[] | Record<string, { files: { path: string }[] }>;
+  const packed = Array.isArray(answer) ? answer : Object.values(answer);
   expect(packed[0]!.files.map((file) => file.path).sort()).toEqual(["LICENSE", "README.md", "README.zh-CN.md", "dist/extensions/topics.js", "package.json", "prompts/holiday-promo.md", "prompts/sales-by-asin.md"]);
 });
 
