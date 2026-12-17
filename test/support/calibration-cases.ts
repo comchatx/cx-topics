@@ -1,5 +1,5 @@
 /**
- * What a seller message should do to History, read from the product owner's words: open a row of its own, or join the row in progress, its title
+ * What a seller message should do to History, as the case's words want it: open a row of its own, or join the row in progress, its title
  * standing or rewritten. `either` is recorded and not counted, an ambiguity the words leave open.
  */
 export type Expected = "new" | "continue" | "either";
@@ -8,7 +8,7 @@ export type CaseMessage = {
   readonly expect: Expected;
   /** On a continuation: whether the row's title should be rewritten. Unset is `either`. */
   readonly stale?: boolean;
-  /** A message as it stood in the seller's session, appended with the label it carried there and not judged: production's rows as they were. */
+  /** A message given as History already holds it, with the label its row carries, appended and not judged. */
   readonly given?: { readonly label?: string };
 };
 export type CalibrationCase = { readonly id: string; readonly source: string; readonly messages: readonly CaseMessage[] };
@@ -26,14 +26,14 @@ const REVIEWS = Array.from({ length: 60 }, (_, at) => [
 ].join("")).join("\n");
 
 /**
- * The calibration set: the live witness, the deploy cases of the wiring report re-read for today's design (a return to earlier work is a
+ * The calibration set: one long conversation, alone and with its first rows given, short cases of going back, a correction, a new intent and a steer, read for today's design (a return to earlier work is a
  * new row, going back not being a ComChatX thing), and cases written for each question and bar, in Chinese and English. Each case is
  * one conversation from its first message; the first is titled without Jev.
  */
 export const CALIBRATION_CASES: readonly CalibrationCase[] = Object.freeze([
   {
     id: "witness",
-    source: "the product owner's live conversation, observed in production on 2026-10-20 and on the listing run's second day (messages verbatim as sent, the order as History showed it)",
+    source: "a conversation of fifteen messages: a read-only rule, a listing, its report and its competitors read and followed up, then a new topic announced late and short questions of another kind",
     messages: [
       open("测试期间只读真店。不发任何会改动店铺的请求；要改的东西只把请求写给我看，不要发。"),
       either("现在装了哪些包？"),
@@ -54,7 +54,7 @@ export const CALIBRATION_CASES: readonly CalibrationCase[] = Object.freeze([
   },
   {
     id: "witness-as-filed",
-    source: "the witness with production's rows before 「换个新话题」 given as History showed them on 2026-10-20: the listing row's title on its first message, everything after it in that row",
+    source: "the same conversation with its first eleven messages given as History holds them, the rows' titles on their first messages, and the last four judged",
     messages: [
       given("测试期间只读真店。不发任何会改动店铺的请求；要改的东西只把请求写给我看，不要发。", "SP-API 只读边界确认"),
       given("现在装了哪些包？"),
@@ -75,7 +75,7 @@ export const CALIBRATION_CASES: readonly CalibrationCase[] = Object.freeze([
   },
   {
     id: "return-en",
-    source: "wiring report, real case 1, re-read: going back is a new row",
+    source: "going back to earlier work after another topic is a new row",
     messages: [
       open("Analyse the BE3600 router's positioning against the TP-Link AX55 on Amazon US."),
       open("Now plan Walmart inventory for the yoga mats for Q4."),
@@ -84,12 +84,12 @@ export const CALIBRATION_CASES: readonly CalibrationCase[] = Object.freeze([
   },
   {
     id: "return-zh",
-    source: "wiring report, real case 2, re-read: going back is a new row",
+    source: "the same in Chinese: going back is a new row",
     messages: [open("帮我分析瑜伽垫在亚马逊的补货节奏"), open("另外看看下个月TikTok的广告预算"), open("回到瑜伽垫补货，按60天备货算一下数量")],
   },
   {
     id: "long-paste",
-    source: "wiring report, real case 3, re-read: after cases 1 and 2's topics, the paste going back is a new row",
+    source: "after the two cases' topics, a long paste going back to earlier work is a new row",
     messages: [
       open("Analyse the BE3600 router's positioning against the TP-Link AX55 on Amazon US."),
       open("Now plan Walmart inventory for the yoga mats for Q4."),
@@ -100,22 +100,22 @@ export const CALIBRATION_CASES: readonly CalibrationCase[] = Object.freeze([
   },
   {
     id: "correction",
-    source: "wiring report, real case 4; a title naming the corrected detail may be rewritten (the office's ruling, 2026-10-20)",
+    source: "a correction of the detail a title names: the title may be rewritten (ruled 2026-10-20)",
     messages: [open("Plan 60 days of stock for the yoga mats."), joins("Actually make it 45 days.")],
   },
   {
     id: "same-product-new-intent",
-    source: "wiring report, real case 5: either answer is recorded",
+    source: "another kind of task on the same product: either answer is recorded",
     messages: [open("Analyse BE3600 reviews."), either("Write TikTok ad copy for the BE3600.")],
   },
   {
     id: "steer",
-    source: "wiring report, real case 6: a steer sent while cx works on case 4's first message, judged once",
+    source: "a steer sent while cx works on the first message, judged once",
     messages: [open("Plan 60 days of stock for the yoga mats."), joins("and check the Canadian store too")],
   },
   {
     id: "switch-long-zh",
-    source: "written: an announced new topic after a long topic, the witness's shape on invented words (significantChange, the long bars)",
+    source: "written: an announced new topic after a long topic, the long conversation's shape on invented words (significantChange, the long bars)",
     messages: [
       open("帮我看一下 B0CX1234 这个瑜伽垫 listing 的标题和五点描述。"),
       joins("标题里加上“加厚”这个词。"),

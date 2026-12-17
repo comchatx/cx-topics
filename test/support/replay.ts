@@ -42,7 +42,7 @@ export type MessageRecord = {
   readonly titled?: { readonly title: string; readonly on: number; readonly rewrite: boolean; readonly sameLanguage: boolean };
   readonly stopped: boolean;
   readonly calls: readonly Call[];
-  /** Whether the verdict is the one the product owner's words want; none for `either`, and none for a call that failed. */
+  /** Whether the verdict is the one the case's words want; none for `either`, and none for a call that failed. */
   readonly pass?: boolean;
 };
 export type CaseRecord = { readonly id: string; readonly source: string; readonly messages: readonly MessageRecord[]; readonly failures: number; readonly otherLanguage: number; readonly usd: number; readonly units: number };

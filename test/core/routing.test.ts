@@ -61,7 +61,7 @@ it("asks about intent, not shared words, in these exact words", async () => {
   });
 });
 
-/** The product owner's examples: a topic on one product's listing, by the seller's messages in it, and the seller's next message. */
+/** Examples: a topic on one product's listing, by the seller's messages in it, and the seller's next message. */
 const listing = (sellerMessages: number, latestUserMessage: string, currentLength?: number): RoutingInput => {
   const words = Array.from({ length: sellerMessages }, (_, i) => (i === 1 ? "再把虚构的 XXX 瑜伽垫的五点描述也优化一下。" : `优化虚构的 XXX 瑜伽垫的 listing，第 ${i + 1} 步。`));
   return { current: topicProjection("XXX 瑜伽垫 listing 优化", words), latestUserMessage, ...(currentLength === undefined ? {} : { currentLength }) };
@@ -97,7 +97,7 @@ it("asks more of a continuation as the topic grows, from an even answer at two s
 });
 
 it("continues a message on a low lasting-change answer only where Jev does not also call it unlikely to continue, at any length", async () => {
-  // The live witness: 「换个新话题：用一句话说说什么是 ASIN。」 on a row of nine, answered 0.14 for a lasting change and 0.03 for continuing.
+  // The long conversation's case: 「换个新话题：用一句话说说什么是 ASIN。」 on a row of nine, answered 0.14 for a lasting change and 0.03 for continuing.
   const at = async (length: number, continuing: number, significant: number) => decisionOf(await route(listing(1, "换个新话题：用一句话说说什么是 ASIN。", length), questions => scriptedRoutingAnswers(questions, continuing, significant)));
   expect([await at(9, 0.03, 0.14), await at(9, 0.19, 0.0), await at(2, 0.19, 0.5), await at(1, 0.0, 0.0)]).toEqual(["create-new", "create-new", "create-new", "create-new"]);
   expect([await at(9, ROUTING_LIMITS.unlikely, 0.14), await at(2, ROUTING_LIMITS.unlikely, 0.5)]).toEqual(["continue-current", "continue-current"]);
