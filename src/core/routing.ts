@@ -17,7 +17,7 @@ export const ROUTING_LIMITS = Object.freeze({
   titleMs: 20_000,
   // A title of 80 characters is under 128 tokens in any language; the cap bounds what a runaway answer costs.
   titleTokens: 128,
-  // A topic of two seller messages or fewer is still finding its shape (the product owner's example: two messages on one product's listing, then a
+  // A topic of two seller messages or fewer is still finding its shape (for example, two messages on one product's listing, then a
   // third on another's, is one topic), so an even answer continues it.
   shortTopic: 2, shortTopicBar: 0.5,
   // By eight seller messages a topic is settled, and a message continues it only on the confident answer every message needed before.
