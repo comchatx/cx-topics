@@ -133,7 +133,9 @@ const readText = (file: string): string | undefined => {
   try { return readFileSync(file, "utf8"); } catch { return undefined; }
 };
 
+/** Nothing runs in a helper's pi, which cx Helpers starts with `PI_SUBAGENT_CHILD=1`: its conversation is in no History, and no page quotes from it. */
 export default function topics(pi: ExtensionAPI): void {
+  if (process.env["PI_SUBAGENT_CHILD"] === "1") return;
   const file = fileURLToPath(import.meta.url);
   const pass = createPass({
     title,

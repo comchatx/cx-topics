@@ -316,3 +316,12 @@ it("registers no topic tool, starts its pass at session_start and stops it at se
     rmSync(tenant, { recursive: true, force: true });
   }
 });
+
+it("does nothing in a helper's pi, whose conversation History does not list", () => {
+  vi.stubEnv("PI_SUBAGENT_CHILD", "1");
+  try {
+    const fake = fakePi([]);
+    topics(fake.pi);
+    expect([...fake.touched]).toEqual([]);
+  } finally { vi.unstubAllEnvs(); }
+});
