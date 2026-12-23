@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3
+
+- No title is written for a helper's conversation, which History does not list, so no model is asked for one.
+
 ## 0.2.2
 
 - The package ships 2 Try it templates, `holiday-promo`, `sales-by-asin`, each in English with its Chinese in `comchatx.prompts`.
