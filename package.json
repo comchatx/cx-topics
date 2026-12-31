@@ -1,6 +1,6 @@
 {
   "name": "@comchatx/cx-topics",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Titles each piece of work, and reads quotes in context.",
   "license": "MIT",
   "author": "ComChatX",
@@ -34,7 +34,7 @@
   },
   "comchatx": {
     "name": "Chat Chapters",
-    "nameZh": "随题话章",
+    "nameZh": "对话目录",
     "about": "每件事都有标题，引用旧消息时 cx 连前后一起读。",
     "mark": {
       "on": "cx",

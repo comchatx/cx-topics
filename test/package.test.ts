@@ -46,8 +46,8 @@ it("declares no module type, so pi loads the module at the path it lists the too
   expect(JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"))).not.toHaveProperty("type");
 });
 
-it("the card's name is comchatx.name, the one signed on 2026-11-11", () => {
+it("the card's names are comchatx.name, signed on 2026-11-11, and comchatx.nameZh, signed on 2026-12-31", () => {
   const field = (JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8")) as { comchatx: { name?: unknown; nameZh?: unknown } }).comchatx;
   expect(field.name).toBe("Chat Chapters");
-  expect(field.nameZh).toBe("随题话章");
+  expect(field.nameZh).toBe("对话目录");
 });
