@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.4
+
+- The plugin's Chinese name is 「对话目录」, in place of 「随题话章」. The English name stays Chat Chapters.
+
 ## 0.2.3
 
 - No title is written for a helper's conversation, which History does not list, so no model is asked for one.
